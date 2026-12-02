@@ -1,0 +1,54 @@
+info:
+  name: unknown-tool
+  type: http
+  seq: 3
+  tags:
+    - errors
+
+http:
+  method: POST
+  url: "{{mcpUrl}}"
+  headers:
+    - name: Accept
+      value: application/json, text/event-stream
+    - name: Content-Type
+      value: application/json
+    - name: Mcp-Session-Id
+      value: "{{mcpSession}}"
+    - name: MCP-Protocol-Version
+      value: "{{mcpProtocolVersion}}"
+  body:
+    type: json
+    data: |-
+      {
+        "jsonrpc": "2.0",
+        "id": 12,
+        "method": "tools/call",
+        "params": {
+          "name": "does_not_exist",
+          "arguments": {}
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("an unknown tool returns a JSON-RPC error, not a result", function () {
+          const body = res.getBody();
+          expect(body.result).to.equal(undefined);
+          expect(body.error.code).to.equal(-32602);
+        });
+
+docs: |-
+  # Unknown tool
+
+  Calls a tool that is not in the list. The reply should be a JSON-RPC
+  error with code `-32602` (invalid params).
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

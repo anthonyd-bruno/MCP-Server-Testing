@@ -1,0 +1,37 @@
+info:
+  name: end-session
+  type: http
+  seq: 2
+  tags:
+    - session
+
+http:
+  method: DELETE
+  url: "{{mcpUrl}}"
+  headers:
+    - name: Mcp-Session-Id
+      value: "{{mcpSession}}"
+    - name: MCP-Protocol-Version
+      value: "{{mcpProtocolVersion}}"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("the server ends the session, or says it does not support that", function () {
+          expect([200, 204, 405]).to.include(res.getStatus());
+        });
+
+docs: |-
+  # End the session
+
+  A client that is done should DELETE the MCP endpoint with its session id.
+  A server may answer `405` if it does not let clients end sessions.
+  Run `handshake/initialize` again before sending anything else.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

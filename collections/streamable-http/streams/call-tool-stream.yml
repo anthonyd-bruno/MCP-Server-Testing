@@ -1,0 +1,53 @@
+info:
+  name: call-tool-stream
+  type: http
+  seq: 1
+  tags:
+    - stream
+
+http:
+  method: POST
+  url: "{{mcpUrl}}"
+  headers:
+    - name: Accept
+      value: text/event-stream
+    - name: Content-Type
+      value: application/json
+    - name: Mcp-Session-Id
+      value: "{{mcpSession}}"
+    - name: MCP-Protocol-Version
+      value: "{{mcpProtocolVersion}}"
+  body:
+    type: json
+    data: |-
+      {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "search_docs",
+          "arguments": { "query": "runner" }
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("the stream opens with 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+docs: |-
+  # tools/call, streamed
+
+  The same kind of call as `tools/call-tool`, but this request only accepts
+  `text/event-stream`. The demo server answers with three progress
+  notifications and then the result, as events on one stream.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

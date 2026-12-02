@@ -1,0 +1,24 @@
+opencollection: 1.0.0
+info:
+  name: "MCP Server Testing"
+  type: workspace
+
+collections:
+  - name: "Streamable HTTP"
+    path: "collections/streamable-http"
+  - name: "Legacy SSE"
+    path: "collections/legacy-sse"
+
+specs:
+
+docs: |-
+  # MCP Server Testing
+
+  Test an MCP server from Bruno: the handshake, tool calls, failure paths
+  and Server-Sent Event streams.
+
+  - **Streamable HTTP**: the current transport. One endpoint, JSON or SSE replies.
+  - **Legacy SSE**: the older HTTP+SSE transport (protocol 2024-11-05).
+
+  Pick the global environment `local` to use the bundled demo server
+  (`node mock-server/mcp-server.js`), or edit `my-server` to point at your own.

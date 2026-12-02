@@ -1,0 +1,22 @@
+name: my-server
+variables:
+  - name: mcpUrl
+    value: https://example.com/mcp
+    enabled: true
+    secret: false
+    type: text
+  - name: mcpLegacyUrl
+    value: https://example.com
+    enabled: true
+    secret: false
+    type: text
+  - name: mcpProtocolVersion
+    value: "2025-06-18"
+    enabled: true
+    secret: false
+    type: text
+  - name: legacySessionId
+    value: ""
+    enabled: true
+    secret: false
+    type: text

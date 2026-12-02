@@ -1,0 +1,48 @@
+info:
+  name: ping
+  type: http
+  seq: 1
+  tags:
+    - session
+
+http:
+  method: POST
+  url: "{{mcpUrl}}"
+  headers:
+    - name: Accept
+      value: application/json, text/event-stream
+    - name: Content-Type
+      value: application/json
+    - name: Mcp-Session-Id
+      value: "{{mcpSession}}"
+    - name: MCP-Protocol-Version
+      value: "{{mcpProtocolVersion}}"
+  body:
+    type: json
+    data: |-
+      {
+        "jsonrpc": "2.0",
+        "id": 20,
+        "method": "ping"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("ping returns an empty result", function () {
+          expect(res.getStatus()).to.equal(200);
+          expect(res.getBody().result).to.eql({});
+        });
+
+docs: |-
+  # ping
+
+  Either side can send `ping`. The reply is an empty result.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,45 @@
+info:
+  name: initialized
+  type: http
+  seq: 2
+  tags:
+    - handshake
+
+http:
+  method: POST
+  url: "{{mcpUrl}}"
+  headers:
+    - name: Accept
+      value: application/json, text/event-stream
+    - name: Content-Type
+      value: application/json
+    - name: Mcp-Session-Id
+      value: "{{mcpSession}}"
+    - name: MCP-Protocol-Version
+      value: "{{mcpProtocolVersion}}"
+  body:
+    type: json
+    data: |-
+      {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "202"
+
+docs: |-
+  # notifications/initialized
+
+  Tells the server the client is ready. It is a notification, so there is
+  no `id` and no response body. The server answers `202 Accepted`.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,47 @@
+info:
+  name: call-tool
+  type: http
+  seq: 4
+  tags:
+    - stream
+
+http:
+  method: POST
+  url: "{{mcpLegacyUrl}}/messages?sessionId={{legacySessionId}}"
+  params:
+    - name: sessionId
+      value: "{{legacySessionId}}"
+      type: query
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "search_docs",
+          "arguments": { "query": "environments" }
+        }
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "202"
+
+docs: |-
+  # tools/call over the legacy transport
+
+  `202 Accepted` here, the tool result on the stream.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,7 @@
+info:
+  name: streams
+  type: folder
+  seq: 4
+
+docs: |-
+  Server-Sent Events. Send these one at a time from the request tab and watch the response panel. They are tagged `stream` so automated runs can leave them out.

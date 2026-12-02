@@ -1,0 +1,44 @@
+info:
+  name: unknown-session
+  type: http
+  seq: 2
+  tags:
+    - errors
+
+http:
+  method: POST
+  url: "{{mcpUrl}}"
+  headers:
+    - name: Accept
+      value: application/json, text/event-stream
+    - name: Content-Type
+      value: application/json
+    - name: Mcp-Session-Id
+      value: not-a-real-session
+  body:
+    type: json
+    data: |-
+      {
+        "jsonrpc": "2.0",
+        "id": 11,
+        "method": "tools/list"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "404"
+
+docs: |-
+  # Unknown session id
+
+  Sends a session id the server never issued. The expected answer is
+  `404 Not Found`, which tells a client to start over with `initialize`.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

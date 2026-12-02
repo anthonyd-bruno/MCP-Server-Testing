@@ -1,0 +1,7 @@
+info:
+  name: errors
+  type: folder
+  seq: 3
+
+docs: |-
+  Failure paths. A server should reject these clearly instead of hanging or returning 200 with nothing useful.

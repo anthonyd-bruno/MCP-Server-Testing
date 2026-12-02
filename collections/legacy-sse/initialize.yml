@@ -1,0 +1,49 @@
+info:
+  name: initialize
+  type: http
+  seq: 2
+  tags:
+    - stream
+
+http:
+  method: POST
+  url: "{{mcpLegacyUrl}}/messages?sessionId={{legacySessionId}}"
+  params:
+    - name: sessionId
+      value: "{{legacySessionId}}"
+      type: query
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2024-11-05",
+          "capabilities": {},
+          "clientInfo": { "name": "bruno", "version": "1.0.0" }
+        }
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "202"
+
+docs: |-
+  # initialize over the legacy transport
+
+  Needs an open `open-stream` tab. This request gets `202 Accepted`; the
+  actual JSON-RPC response arrives as an event on the stream.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

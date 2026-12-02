@@ -1,0 +1,31 @@
+info:
+  name: listen
+  type: http
+  seq: 2
+  tags:
+    - stream
+
+http:
+  method: GET
+  url: "{{mcpUrl}}"
+  headers:
+    - name: Accept
+      value: text/event-stream
+    - name: Mcp-Session-Id
+      value: "{{mcpSession}}"
+    - name: MCP-Protocol-Version
+      value: "{{mcpProtocolVersion}}"
+  auth: inherit
+
+docs: |-
+  # Listen for server messages
+
+  A GET on the MCP endpoint opens a stream the server can push to. The demo
+  server sends a heartbeat notification every two seconds until you press
+  Cancel. A server that offers no such stream answers `405`.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

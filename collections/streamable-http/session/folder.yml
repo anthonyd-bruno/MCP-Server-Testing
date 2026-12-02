@@ -1,0 +1,7 @@
+info:
+  name: session
+  type: folder
+  seq: 5
+
+docs: |-
+  Housekeeping: check the session is alive, then end it.

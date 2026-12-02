@@ -1,0 +1,13 @@
+name: local
+variables:
+  - name: mcpUrl
+    value: http://localhost:3100/mcp
+  - name: mcpLegacyUrl
+    value: http://localhost:3100
+  - name: mcpProtocolVersion
+    value: 2025-06-18
+  - name: legacySessionId
+    value: ""
+  - secret: true
+    name: password
+    description: ""

@@ -1,0 +1,58 @@
+info:
+  name: list-tools
+  type: http
+  seq: 1
+  tags:
+    - tools
+
+http:
+  method: POST
+  url: "{{mcpUrl}}"
+  headers:
+    - name: Accept
+      value: application/json, text/event-stream
+    - name: Content-Type
+      value: application/json
+    - name: Mcp-Session-Id
+      value: "{{mcpSession}}"
+    - name: MCP-Protocol-Version
+      value: "{{mcpProtocolVersion}}"
+  body:
+    type: json
+    data: |-
+      {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/list"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("tools/list returns 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("at least one tool is offered", function () {
+          expect(res.getBody().result.tools).to.be.an("array").that.is.not.empty;
+        });
+
+        test("every tool has a name and an input schema", function () {
+          res.getBody().result.tools.forEach((tool) => {
+            expect(tool.name).to.be.a("string");
+            expect(tool.inputSchema).to.be.an("object");
+          });
+        });
+
+docs: |-
+  # tools/list
+
+  Returns each tool's name, description and JSON Schema for its input.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

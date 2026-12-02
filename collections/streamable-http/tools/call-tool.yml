@@ -1,0 +1,62 @@
+info:
+  name: call-tool
+  type: http
+  seq: 2
+  tags:
+    - tools
+
+http:
+  method: POST
+  url: "{{mcpUrl}}"
+  headers:
+    - name: Accept
+      value: application/json, text/event-stream
+    - name: Content-Type
+      value: application/json
+    - name: Mcp-Session-Id
+      value: "{{mcpSession}}"
+    - name: MCP-Protocol-Version
+      value: "{{mcpProtocolVersion}}"
+  body:
+    type: json
+    data: |-
+      {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "search_docs",
+          "arguments": { "query": "sse" }
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("tools/call returns 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("the tool did not report an error", function () {
+          expect(res.getBody().result.isError).to.equal(false);
+        });
+
+        test("the result contains text content", function () {
+          const first = res.getBody().result.content[0];
+          expect(first.type).to.equal("text");
+          expect(first.text).to.be.a("string");
+        });
+
+docs: |-
+  # tools/call
+
+  Calls `search_docs` with `{ "query": "sse" }`. For your own server, change
+  the tool name and arguments to one that `list-tools` returned.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

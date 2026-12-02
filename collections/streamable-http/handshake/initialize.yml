@@ -1,0 +1,71 @@
+info:
+  name: initialize
+  type: http
+  seq: 1
+  tags:
+    - handshake
+
+http:
+  method: POST
+  url: "{{mcpUrl}}"
+  headers:
+    - name: Accept
+      value: application/json, text/event-stream
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "{{mcpProtocolVersion}}",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "bruno",
+            "version": "1.0.0"
+          }
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        // The session id comes back as a response header.
+        // Keep it in memory for the rest of the run.
+        bru.setVar("mcpSession", res.getHeader("mcp-session-id"));
+    - type: tests
+      code: |-
+        test("initialize returns 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("server assigns a session id", function () {
+          expect(res.getHeader("mcp-session-id")).to.be.a("string");
+        });
+
+        test("server reports its name and protocol version", function () {
+          const result = res.getBody().result;
+          expect(result.serverInfo.name).to.be.a("string");
+          expect(result.protocolVersion).to.be.a("string");
+        });
+
+docs: |-
+  # initialize
+
+  First message of every MCP session. The server answers with its
+  capabilities and, if it uses sessions, an `Mcp-Session-Id` response
+  header. The post-response script stores it as `mcpSession`.
+
+  A server that does not use sessions sends no header. Remove the
+  "server assigns a session id" test for that kind of server.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

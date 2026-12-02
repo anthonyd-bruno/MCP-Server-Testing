@@ -1,0 +1,47 @@
+info:
+  name: unknown-method
+  type: http
+  seq: 4
+  tags:
+    - errors
+
+http:
+  method: POST
+  url: "{{mcpUrl}}"
+  headers:
+    - name: Accept
+      value: application/json, text/event-stream
+    - name: Content-Type
+      value: application/json
+    - name: Mcp-Session-Id
+      value: "{{mcpSession}}"
+    - name: MCP-Protocol-Version
+      value: "{{mcpProtocolVersion}}"
+  body:
+    type: json
+    data: |-
+      {
+        "jsonrpc": "2.0",
+        "id": 13,
+        "method": "tools/does-not-exist"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("an unknown method returns JSON-RPC error -32601", function () {
+          expect(res.getBody().error.code).to.equal(-32601);
+        });
+
+docs: |-
+  # Unknown method
+
+  The JSON-RPC code for "method not found" is `-32601`.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,7 @@
+info:
+  name: tools
+  type: folder
+  seq: 2
+
+docs: |-
+  List the tools, then call one. Both reuse the session from `handshake`.

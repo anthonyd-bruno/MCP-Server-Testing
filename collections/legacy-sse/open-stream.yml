@@ -1,0 +1,31 @@
+info:
+  name: open-stream
+  type: http
+  seq: 1
+  tags:
+    - stream
+
+http:
+  method: GET
+  url: "{{mcpLegacyUrl}}/sse"
+  headers:
+    - name: Accept
+      value: text/event-stream
+  auth: inherit
+
+docs: |-
+  # Open the stream
+
+  The older HTTP+SSE transport (protocol 2024-11-05). The first event is
+  `endpoint`, which tells the client where to POST messages. Leave this tab
+  streaming and send the other requests from their own tabs. Every reply
+  shows up here.
+
+  For a real server, copy the `sessionId` from the `endpoint` event into
+  the global variable `legacySessionId`. The demo server does not need it.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

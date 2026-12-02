@@ -1,0 +1,7 @@
+info:
+  name: handshake
+  type: folder
+  seq: 1
+
+docs: |-
+  The two requests every MCP session starts with. Run them in order.
